@@ -7,3 +7,6 @@ coverage
 *.blend1
 *.tsbuildinfo
 *-optimized.glb
+
+.tmp*/
+~/
