@@ -18,7 +18,13 @@ describe("ark animal enclosure layout", () => {
     expect(dimensions.total_groups).toBe(162)
     expect(dimensions.total_individuals).toBe(1080)
     expect(dimensions.animals).toHaveLength(162)
-    expect(animalPlacements).toHaveLength(1080)
+    // JSON fonte ainda declara 1.080; resolução aprovada do dono
+    // (2026-12-15, ocapis sete pares) entra por override do planejador:
+    // placements = 1.092 unidades de planejamento.
+    expect(animalPlacements).toHaveLength(1092)
+    expect(
+      animalPlacements.filter(placement => placement.animalKey === "ocapis"),
+    ).toHaveLength(14)
     expect(pendingAnimals).toHaveLength(0)
     expect(dimensions.animals.every(animal => animal.staging_position_m === null)).toBe(true)
   })
@@ -111,7 +117,9 @@ describe("ark animal enclosure layout", () => {
 
     expect(Math.max(...byDeck.get(1)!.map(module => module.pens))).toBeLessThanOrEqual(1)
     expect(Math.max(...byDeck.get(2)!.map(module => module.pens))).toBeLessThanOrEqual(3)
-    expect(byDeck.get(2)!.filter(module => module.pens === 3)).toHaveLength(1)
+    // Recinto dos ocapis redimensionado (14 un.) repacota o pavimento 2:
+    // 3 módulos com 3 recintos (antes 1), teto de 3 por módulo mantido.
+    expect(byDeck.get(2)!.filter(module => module.pens === 3)).toHaveLength(3)
     expect(Math.max(...byDeck.get(3)!.map(module => module.pens))).toBeLessThanOrEqual(2)
     expect(moduleAccessSummary.filter(module => module.pens > 0)).toHaveLength(128)
   })

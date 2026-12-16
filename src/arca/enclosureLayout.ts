@@ -1,5 +1,6 @@
 import dimensions from "../../concepts/arca/dimensoes-animais-jogo-v1.json"
 import {
+  PLANNER_QUANTITY_OVERRIDES,
   plannedPenByAnimal,
   plannedPens,
   serviceZones,
@@ -55,7 +56,8 @@ export const animalPlacements = dimensions.animals.flatMap((animal, group) => {
   const startX = (min[0] + max[0] - spreadWidth + sx) / 2
   const startZ = (min[2] + max[2] - spreadDepth + sz) / 2
 
-  return Array.from({ length: animal.quantity }, (_, index) => {
+  const quantity = PLANNER_QUANTITY_OVERRIDES[animal.id] ?? animal.quantity
+  return Array.from({ length: quantity }, (_, index) => {
     const male = index % 2 === 0
     const number = Math.floor(index / 2) + 1
 
