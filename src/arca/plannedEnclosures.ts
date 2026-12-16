@@ -129,7 +129,24 @@ export interface ServiceZone {
   area_m2: number
 }
 
-const animals = dimensionsJson.animals as unknown as AnimalRecord[]
+/**
+ * Resoluções do catálogo aprovadas pelo dono em 2026-12-15
+ * (docs/RESOLUCAO-CRITERIOS-CATALOGO.md A1): ocapis limpos, sete pares
+ * (2 -> 14; total 1.080 -> 1.092 unidades de planejamento). O JSON de
+ * dimensões é fonte de outra lane; até ser regenerado, o planejador
+ * aplica o mesmo override declarado do núcleo (src/game/catalog.ts) e
+ * redimensiona o recinto pelo bin packing determinístico abaixo.
+ */
+export const PLANNER_QUANTITY_OVERRIDES: Record<string, number> = {
+  ocapis: 14,
+}
+
+const animals = (dimensionsJson.animals as unknown as AnimalRecord[]).map(
+  (animal) => ({
+    ...animal,
+    quantity: PLANNER_QUANTITY_OVERRIDES[animal.id] ?? animal.quantity,
+  }),
+)
 const sourceModules = modulesJson.modules as unknown as SourceModule[]
 
 export const baseModules: BaseModule[] = sourceModules
