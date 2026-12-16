@@ -13,9 +13,12 @@
 
 ## Última build/deploy
 
-- Build enxugada + smoke real: ver relatório da rodada de 2026-12-16 (números registrados no commit e na memória do Muse). Smoke obrigatório: `scripts/qa-smoke-producao.mjs` sobre o `dist` real — HUD de exploração, 0 erros de console, brilho médio ≥ 20, desvio central ≥ 7, 0 404.
-- PC do dono atualizado em 2026-12-16: `C:\Users\ordax\arca-de-noe`, servidor Node oculto na porta 5178, `http://localhost:5178/arca`, HTTP 200 provado de dentro do PC.
+- Build enxugada de 2026-12-16: JS embarcado **1.375.137 B** (teto 1.850.000 B); smoke real verde — HUD ok, brilho **94,4**, desvio central **12,7**, **0 erros de console, 0 404** (`SMOKE PRODUCAO OK`, 293 s sob carga da VM). Smoke obrigatório: `scripts/qa-smoke-producao.mjs` sobre o `dist` real — HUD de exploração, 0 erros de console, brilho médio ≥ 20, desvio central ≥ 7, 0 404.
+- PC do dono atualizado em 2026-12-16: `C:\Users\ordax\arca-de-noe` (zip `C:\Users\ordax\ArcaDeNoe-jogar.zip`, sha256 `7eed2df0…88c780`, conferido no PC), servidor Node oculto na porta 5178, `http://localhost:5178/arca`, **HTTP 200 provado de dentro do PC** e página aberta no navegador dele. Cópia desta continuidade em `C:\Users\ordax\arca-de-noe\CONTINUIDADE.md`.
 - GitHub: repo `washingtonmsdj/prototipo-arca-de-noe`, branch `main`. O dono autorizou commit+push nesta atualização de 2026-12-16 (antes a regra era sem commit/push). **Próxima IA: confirmar com o dono antes de novos pushes**, se ele não disser o contrário.
+  - Commit local completo na VM: **`ffe52e8`** (508 arquivos, sobre `59aba10`) — é a fonte íntegra, incluindo binários.
+  - Push git direto falhou sem credencial HTTPS na VM (`could not read Username`). Subiu pelo conector GitHub (snapshot de texto, 423 arquivos em 9 commits; head remoto `fe29fa9` em 2026-12-16).
+  - **Pendente no GitHub**: 84 binários (3 GLBs de runtime, ícones/cápsulas/screenshot PNG, `icon.ico`) e `.github/workflows/ci.yml` (403 `Resource not accessible by integration` — integração sem permissão de workflow). Para fechar: push git autenticado do commit local, ou dono conceder permissão de workflows ao app e subir binários por outra via. Até lá, clone novo do GitHub roda com GLBs antigos.
 
 ## Regras permanentes
 
