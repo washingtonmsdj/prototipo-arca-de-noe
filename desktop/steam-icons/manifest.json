@@ -1,0 +1,589 @@
+{
+  "status": "provisorio-final-declarado",
+  "size": 64,
+  "variants": [
+    "cor (desbloqueada)",
+    "cinza (bloqueada)"
+  ],
+  "generator": "desktop/scripts/make-achievement-icons.cjs",
+  "manifest": "desktop/steam-icons/manifest.json",
+  "note": "Arte definitiva substitui os PNGs mantendo IDs e nomes de arquivo; nenhum App ID definido ainda.",
+  "achievements": [
+    {
+      "id": "mundo_antes_das_aguas",
+      "beat": 1,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "village",
+      "hue": 95,
+      "unlocked": {
+        "file": "mundo_antes_das_aguas.png",
+        "bytes": 704,
+        "sha256": "fd903f0d3aeea574ac7217a5dad281e27bfab8db04446f9bb1de5cfcee1ce618"
+      },
+      "locked": {
+        "file": "mundo_antes_das_aguas_gray.png",
+        "bytes": 473,
+        "sha256": "f83853b3d13b29fbe3e49af2cfdd0ed33a1a9430ddfef0a130a35333035e00da"
+      }
+    },
+    {
+      "id": "o_chamado",
+      "beat": 2,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "measure",
+      "hue": 40,
+      "unlocked": {
+        "file": "o_chamado.png",
+        "bytes": 544,
+        "sha256": "b01489177affb7686ec068bfd6686963f3d52661e2bfd43e93c9c465f1e2f8c6"
+      },
+      "locked": {
+        "file": "o_chamado_gray.png",
+        "bytes": 346,
+        "sha256": "3510e61e3235b8c713b9213a3dd7083befae9fe35943f76d5aa61424a6b7e79e"
+      }
+    },
+    {
+      "id": "primeira_tabua",
+      "beat": 3,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "plank",
+      "hue": 32,
+      "unlocked": {
+        "file": "primeira_tabua.png",
+        "bytes": 713,
+        "sha256": "c864477f9e0fe28a53cc8d2905626f2719272d3a61230e307d80e1fe9de97b6f"
+      },
+      "locked": {
+        "file": "primeira_tabua_gray.png",
+        "bytes": 487,
+        "sha256": "2b08f53c9236f6b20fb9f901cedaab273d9f662fd99301775a3ec478a05fb94d"
+      }
+    },
+    {
+      "id": "casco_e_compartimentos",
+      "beat": 4,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "hull",
+      "hue": 28,
+      "unlocked": {
+        "file": "casco_e_compartimentos.png",
+        "bytes": 571,
+        "sha256": "bb334056e6bf2638f8c7130595e6b5cf980a0f4714142d3281df0c9e61aca7ec"
+      },
+      "locked": {
+        "file": "casco_e_compartimentos_gray.png",
+        "bytes": 384,
+        "sha256": "89902e74d29c385eddae35f562e0a046114efabd3869c60192091879fbd86c0b"
+      }
+    },
+    {
+      "id": "pavimento_inferior",
+      "beat": 5,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "deck1",
+      "hue": 30,
+      "unlocked": {
+        "file": "pavimento_inferior.png",
+        "bytes": 679,
+        "sha256": "d76b42e4165e560956ec3a9120348a6c1262056dffe126f125e15d21e2b62064"
+      },
+      "locked": {
+        "file": "pavimento_inferior_gray.png",
+        "bytes": 396,
+        "sha256": "7aec25450bbee89fccaec7ba8c327db5e8b83fac8287f583dd63a9f48d05e617"
+      }
+    },
+    {
+      "id": "pavimento_intermediario",
+      "beat": 5,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "deck2",
+      "hue": 34,
+      "unlocked": {
+        "file": "pavimento_intermediario.png",
+        "bytes": 679,
+        "sha256": "f6901a6f9977f272808446555c50ca1ae1ea0e0bb0e010a1b128d0e4c78eba73"
+      },
+      "locked": {
+        "file": "pavimento_intermediario_gray.png",
+        "bytes": 409,
+        "sha256": "589332b54e4163642aa0130b0a95462ae11a3721dd4206b2bef91fcdecb7a32f"
+      }
+    },
+    {
+      "id": "pavimento_superior",
+      "beat": 5,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "deck3",
+      "hue": 38,
+      "unlocked": {
+        "file": "pavimento_superior.png",
+        "bytes": 670,
+        "sha256": "6cedfd19e178c944d1596955eff71b8d671204a2498b99a83e090f9d24ae07f9"
+      },
+      "locked": {
+        "file": "pavimento_superior_gray.png",
+        "bytes": 425,
+        "sha256": "3cae05db3a1478412bc386484990caca8c8a1f922887b4d67566e9c4ec73bc15"
+      }
+    },
+    {
+      "id": "faixa_de_luz",
+      "beat": 5,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "light",
+      "hue": 48,
+      "unlocked": {
+        "file": "faixa_de_luz.png",
+        "bytes": 687,
+        "sha256": "272bf282b0f065c5c8073ef3765e69d888fc35bbc7f6bb35490b907b59be675c"
+      },
+      "locked": {
+        "file": "faixa_de_luz_gray.png",
+        "bytes": 459,
+        "sha256": "0be464bdae28dcac5ba914000e33c4755dd93aa753dbe8ccfe7fdc8866bc920d"
+      }
+    },
+    {
+      "id": "cobertura_fechada",
+      "beat": 5,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "roof",
+      "hue": 26,
+      "unlocked": {
+        "file": "cobertura_fechada.png",
+        "bytes": 673,
+        "sha256": "97be23545983bba456787f7de4aa3d59d5c2942234f3f003fa978ac2983b485e"
+      },
+      "locked": {
+        "file": "cobertura_fechada_gray.png",
+        "bytes": 420,
+        "sha256": "ca14d20967627fc6d1a4aec1092ad7922474fa79daa8a8a69c048ce32bd9f967"
+      }
+    },
+    {
+      "id": "betume_dentro_e_fora",
+      "beat": 6,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "seal",
+      "hue": 20,
+      "unlocked": {
+        "file": "betume_dentro_e_fora.png",
+        "bytes": 672,
+        "sha256": "2bc0b9206eae2a00748d0b9851f566d4da50c3119114897ea1e162421d0283f6"
+      },
+      "locked": {
+        "file": "betume_dentro_e_fora_gray.png",
+        "bytes": 422,
+        "sha256": "1dad11cc43972cf564651527ec910938df168e059dd2ea442d3f3e030af88789"
+      }
+    },
+    {
+      "id": "porta_aberta",
+      "beat": 6,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "door",
+      "hue": 36,
+      "unlocked": {
+        "file": "porta_aberta.png",
+        "bytes": 691,
+        "sha256": "3ccd8728ebd1fa52a1af4290c545e1f2d2be728d0ed4215427a6232ea0726511"
+      },
+      "locked": {
+        "file": "porta_aberta_gray.png",
+        "bytes": 404,
+        "sha256": "3c17e79b5e576e6ce0b3b98ec3fd610ba9357a826392597f1aede9a7a58e7cef"
+      }
+    },
+    {
+      "id": "arca_completa",
+      "beat": 6,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "ark",
+      "hue": 33,
+      "unlocked": {
+        "file": "arca_completa.png",
+        "bytes": 657,
+        "sha256": "9d71f101a1a690a2076b59a0b9a8e13ed72c1198a4fb98420af33114aed63fb9"
+      },
+      "locked": {
+        "file": "arca_completa_gray.png",
+        "bytes": 416,
+        "sha256": "fa3122426ff8c2d0acf0c0aad32a5c3e2e240229d4bd0545b1568ae9aa5649f1"
+      }
+    },
+    {
+      "id": "estoque_para_um_ano",
+      "beat": 7,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "jar",
+      "hue": 44,
+      "unlocked": {
+        "file": "estoque_para_um_ano.png",
+        "bytes": 679,
+        "sha256": "7348d52160415be3af560d1d9ff8794fe76ed087c105c654b322e8baefc002ae"
+      },
+      "locked": {
+        "file": "estoque_para_um_ano_gray.png",
+        "bytes": 461,
+        "sha256": "436545be5ca7a352880e8e13067ffba65531101199eb0e863bfcf798e72b2aea"
+      }
+    },
+    {
+      "id": "primeiro_par",
+      "beat": 8,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "pair",
+      "hue": 80,
+      "unlocked": {
+        "file": "primeiro_par.png",
+        "bytes": 590,
+        "sha256": "0c37677943c5c71c89f60112d250ae91c6bfded49080142a235297ce2cfe82b2"
+      },
+      "locked": {
+        "file": "primeiro_par_gray.png",
+        "bytes": 402,
+        "sha256": "be4d9ae0a24347c3c6c3c5fb1b5d11299853400264fcf3b1423821edf0898402"
+      }
+    },
+    {
+      "id": "grandes_mamiferos",
+      "beat": 8,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "elephant",
+      "hue": 210,
+      "unlocked": {
+        "file": "grandes_mamiferos.png",
+        "bytes": 659,
+        "sha256": "eafe0348508b90e853fedaa3356f99d47fb5c8cd925636476f0dcd8ca7b2050e"
+      },
+      "locked": {
+        "file": "grandes_mamiferos_gray.png",
+        "bytes": 427,
+        "sha256": "141225aa243e2a756d6ceaf8ad243eef6649b8a501736aacf93f0e762cdf68d6"
+      }
+    },
+    {
+      "id": "viveiros_cheios",
+      "beat": 8,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "bird",
+      "hue": 195,
+      "unlocked": {
+        "file": "viveiros_cheios.png",
+        "bytes": 727,
+        "sha256": "ee24e857a374dc82afb25100e568816cdc2b77357f69a2a02c26390b45c33a0e"
+      },
+      "locked": {
+        "file": "viveiros_cheios_gray.png",
+        "bytes": 505,
+        "sha256": "f9ea664248308312d43eda3f725d0cfe0d65a5bc4f698d91a575071b53a63a80"
+      }
+    },
+    {
+      "id": "pequenos_alojados",
+      "beat": 8,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "mouse",
+      "hue": 120,
+      "unlocked": {
+        "file": "pequenos_alojados.png",
+        "bytes": 626,
+        "sha256": "893a761c0232e7de1db21408ea1b9cb98673ffc3a576e127ab037e672483871f"
+      },
+      "locked": {
+        "file": "pequenos_alojados_gray.png",
+        "bytes": 455,
+        "sha256": "97245bd54bb8438fc0106610007046964dffec7eb9d6aee91b901e1249192e30"
+      }
+    },
+    {
+      "id": "todos_os_grupos",
+      "beat": 8,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "groups",
+      "hue": 150,
+      "unlocked": {
+        "file": "todos_os_grupos.png",
+        "bytes": 697,
+        "sha256": "06c1bfc875d9f28828a2b482f4565d6257af2a03896f0318ce74d3c2a2b8ef53"
+      },
+      "locked": {
+        "file": "todos_os_grupos_gray.png",
+        "bytes": 444,
+        "sha256": "5477fb554ecdbc291bfe0fdb664ac5f4fc7557925ee61984c553169edc7c4bef"
+      }
+    },
+    {
+      "id": "mil_e_oitenta",
+      "beat": 8,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "lives",
+      "hue": 160,
+      "unlocked": {
+        "file": "mil_e_oitenta.png",
+        "bytes": 824,
+        "sha256": "4536e90010570c7cd4b6beee72ac6d5378e1509b21e7c8ea529a0c675b209069"
+      },
+      "locked": {
+        "file": "mil_e_oitenta_gray.png",
+        "bytes": 609,
+        "sha256": "e90eced8fb279090f91e13d6202d5033a5c77a8068f5a1ae44a2ed126fa882e5"
+      }
+    },
+    {
+      "id": "oito_pessoas",
+      "beat": 9,
+      "hidden": false,
+      "wiring": "nucleo",
+      "motif": "family",
+      "hue": 25,
+      "unlocked": {
+        "file": "oito_pessoas.png",
+        "bytes": 734,
+        "sha256": "c7db6b54c9547fb5f9cfcd42abffe7b562994bc52e76cc862fbc47c5231ac83d"
+      },
+      "locked": {
+        "file": "oito_pessoas_gray.png",
+        "bytes": 449,
+        "sha256": "23e60db98f3eb65726f4380ee6343130c77da8eaf4a2bf523557b78abe78994d"
+      }
+    },
+    {
+      "id": "porta_fechada",
+      "beat": 10,
+      "hidden": true,
+      "wiring": "nucleo",
+      "motif": "door-shut",
+      "hue": 220,
+      "unlocked": {
+        "file": "porta_fechada.png",
+        "bytes": 596,
+        "sha256": "c5d47b039adff0028d4bd982504069ddfcea12015865b43097f97e8d4d71d91f"
+      },
+      "locked": {
+        "file": "porta_fechada_gray.png",
+        "bytes": 328,
+        "sha256": "30262b264a3d3ccf521e6ba5c4a19ccc4fc421de687bfb099e7f724dd6ae0dad"
+      }
+    },
+    {
+      "id": "primeiro_dia_chuva",
+      "beat": 11,
+      "hidden": true,
+      "wiring": "nucleo",
+      "motif": "rain",
+      "hue": 205,
+      "unlocked": {
+        "file": "primeiro_dia_chuva.png",
+        "bytes": 642,
+        "sha256": "5766f61ac3b6c16af685aee74ab901422732fb578f65b1bf9aaed5dbae0ea09d"
+      },
+      "locked": {
+        "file": "primeiro_dia_chuva_gray.png",
+        "bytes": 411,
+        "sha256": "e8651fb31c03eca4d37918c7f0cdc1f57799660c991f934e75f74353afc0f220"
+      }
+    },
+    {
+      "id": "quarenta_dias",
+      "beat": 11,
+      "hidden": true,
+      "wiring": "nucleo",
+      "motif": "rain40",
+      "hue": 200,
+      "unlocked": {
+        "file": "quarenta_dias.png",
+        "bytes": 750,
+        "sha256": "2a4dd478b4761c27bfd856dcf233ceb4ee86407e1fcc39b2c66b8ef9ade8302b"
+      },
+      "locked": {
+        "file": "quarenta_dias_gray.png",
+        "bytes": 475,
+        "sha256": "1b21ae3cdbc6a622ecdfb8116a4d9b42177f7cd1c03ecefdc4995e048f449d14"
+      }
+    },
+    {
+      "id": "repouso_nos_montes",
+      "beat": 12,
+      "hidden": true,
+      "wiring": "nucleo",
+      "motif": "mountain",
+      "hue": 190,
+      "unlocked": {
+        "file": "repouso_nos_montes.png",
+        "bytes": 695,
+        "sha256": "8ab64d7276a518b504e9c0aa8bce65b7656e0b660d9f4fb8fbbab018e94c0899"
+      },
+      "locked": {
+        "file": "repouso_nos_montes_gray.png",
+        "bytes": 459,
+        "sha256": "b74d04cc951558df30813a0dc9901308aa3ea616add10f31ab0423626b49a212"
+      }
+    },
+    {
+      "id": "primeiros_cumes",
+      "beat": 13,
+      "hidden": true,
+      "wiring": "nucleo",
+      "motif": "peaks",
+      "hue": 185,
+      "unlocked": {
+        "file": "primeiros_cumes.png",
+        "bytes": 797,
+        "sha256": "ce27dc228e92004e9a7ee55eb45adf8dc57dad2f4b632607e43821a61adbbc9e"
+      },
+      "locked": {
+        "file": "primeiros_cumes_gray.png",
+        "bytes": 535,
+        "sha256": "ab829ac41d78aa84f19a086e9adcccafabf3040581115c12259922a865418e9a"
+      }
+    },
+    {
+      "id": "ramo_de_oliveira",
+      "beat": 14,
+      "hidden": true,
+      "wiring": "nucleo",
+      "motif": "olive",
+      "hue": 110,
+      "unlocked": {
+        "file": "ramo_de_oliveira.png",
+        "bytes": 817,
+        "sha256": "a75131ba168a9cf6d9310cbc65e89152d2494f282d90eba8fdb666b11536ede4"
+      },
+      "locked": {
+        "file": "ramo_de_oliveira_gray.png",
+        "bytes": 633,
+        "sha256": "1f30155cb0ef105483c78801173b4e9e44ee65659910ebd8f6088bcbe328ce60"
+      }
+    },
+    {
+      "id": "cobertura_removida",
+      "beat": 15,
+      "hidden": true,
+      "wiring": "nucleo",
+      "motif": "sun",
+      "hue": 50,
+      "unlocked": {
+        "file": "cobertura_removida.png",
+        "bytes": 788,
+        "sha256": "cff4bb5ec527485eb23905ef89d12fd5e4fb9bff2fb5fc6fac521287d446fcf1"
+      },
+      "locked": {
+        "file": "cobertura_removida_gray.png",
+        "bytes": 555,
+        "sha256": "dc8baa04336f3c8b5659dbce4258bb7207ba63037fc19195d04208826cd844e2"
+      }
+    },
+    {
+      "id": "terra_seca",
+      "beat": 16,
+      "hidden": true,
+      "wiring": "nucleo",
+      "motif": "release",
+      "hue": 90,
+      "unlocked": {
+        "file": "terra_seca.png",
+        "bytes": 772,
+        "sha256": "95e127c50bf485c46318d7f5f88ea916313c2cba0ee8abbb922aa87f0f20367d"
+      },
+      "locked": {
+        "file": "terra_seca_gray.png",
+        "bytes": 520,
+        "sha256": "5fe3ffbfee0ccd04702d038719401c6bf6df81a113ffa2cdf1ca8eba5fdb1629"
+      }
+    },
+    {
+      "id": "o_altar",
+      "beat": 17,
+      "hidden": true,
+      "wiring": "nucleo",
+      "motif": "altar",
+      "hue": 15,
+      "unlocked": {
+        "file": "o_altar.png",
+        "bytes": 703,
+        "sha256": "82a592f044c1e7e0a9e1b74c9c629e2abf90af002e0dbe0fd8685d54472ee8db"
+      },
+      "locked": {
+        "file": "o_altar_gray.png",
+        "bytes": 404,
+        "sha256": "d144924c57d71fab2b6872a2c2146dbe2aa6a2ae1cd030da214b1d8634371d31"
+      }
+    },
+    {
+      "id": "codice_primeiro_verbete",
+      "beat": null,
+      "hidden": false,
+      "wiring": "codice",
+      "motif": "book",
+      "hue": 265,
+      "unlocked": {
+        "file": "codice_primeiro_verbete.png",
+        "bytes": 734,
+        "sha256": "683c5441fff7588c010c73dbadb43d72ed63fb67a7ce1969d1634d96163a7b34"
+      },
+      "locked": {
+        "file": "codice_primeiro_verbete_gray.png",
+        "bytes": 458,
+        "sha256": "973ba5b2f63d9741daff4d67e34113be9adcfa4bc6ed8308c0e23b19aaee6c29"
+      }
+    },
+    {
+      "id": "codice_todas_as_categorias",
+      "beat": null,
+      "hidden": false,
+      "wiring": "codice",
+      "motif": "shelves",
+      "hue": 275,
+      "unlocked": {
+        "file": "codice_todas_as_categorias.png",
+        "bytes": 725,
+        "sha256": "56e61bc9b1b292cdf4d9abd28ef21de9b2184c45a006965a758fc260199a3b72"
+      },
+      "locked": {
+        "file": "codice_todas_as_categorias_gray.png",
+        "bytes": 351,
+        "sha256": "792dbf13780a0c0ed75f9dcc3e640bbfe5fc1d9a68dfd3966c654d12ffc13145"
+      }
+    },
+    {
+      "id": "codice_completo",
+      "beat": null,
+      "hidden": false,
+      "wiring": "codice",
+      "motif": "book-full",
+      "hue": 285,
+      "unlocked": {
+        "file": "codice_completo.png",
+        "bytes": 872,
+        "sha256": "8dd1556db751f1c38151174a82dd9485293b1b5614059d84a99880b3f62bf7fb"
+      },
+      "locked": {
+        "file": "codice_completo_gray.png",
+        "bytes": 581,
+        "sha256": "75a382ccd2d14aa77096636dd5868de2e922b4c23c57ccd501b0622f084c88c1"
+      }
+    }
+  ]
+}

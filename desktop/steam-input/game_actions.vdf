@@ -1,0 +1,130 @@
+// Gerado por desktop/scripts/make-steam-input.cjs a partir de
+// desktop/steam/input-actions.cjs — não editar à mão.
+"In Game Actions"
+{
+	"major_revision"		"1"
+	"minor_revision"		"0"
+	"actions"
+	{
+		"Gameplay"
+		{
+			"title"		"#Set_Gameplay"
+			"StickPadGyro"
+			{
+				"Move"
+				{
+					"title"		"#Action_Gameplay_Move"
+					"input_mode"		"joystick_move"
+				}
+				"Camera"
+				{
+					"title"		"#Action_Gameplay_Camera"
+					"input_mode"		"absolute_mouse"
+				}
+			}
+			"AnalogTrigger"
+			{
+				"ZoomOut"		"#Action_Gameplay_ZoomOut"
+				"ZoomIn"		"#Action_Gameplay_ZoomIn"
+			}
+			"Button"
+			{
+				"Interact"		"#Action_Gameplay_Interact"
+				"Cancel"		"#Action_Gameplay_Cancel"
+				"Build"		"#Action_Gameplay_Build"
+				"ToggleView"		"#Action_Gameplay_ToggleView"
+				"PrevCategory"		"#Action_Gameplay_PrevCategory"
+				"NextCategory"		"#Action_Gameplay_NextCategory"
+				"Run"		"#Action_Gameplay_Run"
+				"CenterCamera"		"#Action_Gameplay_CenterCamera"
+				"Orders"		"#Action_Gameplay_Orders"
+				"Codex"		"#Action_Gameplay_Codex"
+				"Help"		"#Action_Gameplay_Help"
+				"Pause"		"#Action_Gameplay_Pause"
+			}
+		}
+		"Menu"
+		{
+			"title"		"#Set_Menu"
+			"StickPadGyro"
+			{
+				"MenuNavigate"
+				{
+					"title"		"#Action_Menu_MenuNavigate"
+					"input_mode"		"joystick_move"
+				}
+			}
+			"Button"
+			{
+				"MenuUp"		"#Action_Menu_MenuUp"
+				"MenuDown"		"#Action_Menu_MenuDown"
+				"MenuLeft"		"#Action_Menu_MenuLeft"
+				"MenuRight"		"#Action_Menu_MenuRight"
+				"MenuConfirm"		"#Action_Menu_MenuConfirm"
+				"MenuBack"		"#Action_Menu_MenuBack"
+				"MenuPause"		"#Action_Menu_MenuPause"
+			}
+		}
+	}
+	"localization"
+	{
+		"english"
+		{
+			"Set_Gameplay"		"Gameplay"
+			"Action_Gameplay_Move"		"Move Noah"
+			"Action_Gameplay_Camera"		"Camera"
+			"Action_Gameplay_ZoomOut"		"Zoom out"
+			"Action_Gameplay_ZoomIn"		"Zoom in"
+			"Action_Gameplay_Interact"		"Interact"
+			"Action_Gameplay_Cancel"		"Cancel / back"
+			"Action_Gameplay_Build"		"Build / place piece"
+			"Action_Gameplay_ToggleView"		"Toggle view"
+			"Action_Gameplay_PrevCategory"		"Previous piece / category"
+			"Action_Gameplay_NextCategory"		"Next piece / category"
+			"Action_Gameplay_Run"		"Run (toggle)"
+			"Action_Gameplay_CenterCamera"		"Center camera"
+			"Action_Gameplay_Orders"		"Family orders"
+			"Action_Gameplay_Codex"		"Codex"
+			"Action_Gameplay_Help"		"Map / help"
+			"Action_Gameplay_Pause"		"Pause / menu"
+			"Set_Menu"		"Menus"
+			"Action_Menu_MenuNavigate"		"Navigate"
+			"Action_Menu_MenuUp"		"Up"
+			"Action_Menu_MenuDown"		"Down"
+			"Action_Menu_MenuLeft"		"Left"
+			"Action_Menu_MenuRight"		"Right"
+			"Action_Menu_MenuConfirm"		"Confirm"
+			"Action_Menu_MenuBack"		"Back"
+			"Action_Menu_MenuPause"		"Pause / resume"
+		}
+		"brazilian"
+		{
+			"Set_Gameplay"		"Jogo"
+			"Action_Gameplay_Move"		"Mover Noé"
+			"Action_Gameplay_Camera"		"Câmera"
+			"Action_Gameplay_ZoomOut"		"Afastar câmera"
+			"Action_Gameplay_ZoomIn"		"Aproximar câmera"
+			"Action_Gameplay_Interact"		"Interagir"
+			"Action_Gameplay_Cancel"		"Cancelar / voltar"
+			"Action_Gameplay_Build"		"Construir / colocar peça"
+			"Action_Gameplay_ToggleView"		"Alternar vista"
+			"Action_Gameplay_PrevCategory"		"Peça / categoria anterior"
+			"Action_Gameplay_NextCategory"		"Próxima peça / categoria"
+			"Action_Gameplay_Run"		"Correr (alternar)"
+			"Action_Gameplay_CenterCamera"		"Centralizar câmera"
+			"Action_Gameplay_Orders"		"Ordens à família"
+			"Action_Gameplay_Codex"		"Códice"
+			"Action_Gameplay_Help"		"Mapa / ajuda"
+			"Action_Gameplay_Pause"		"Pausa / menu"
+			"Set_Menu"		"Menus"
+			"Action_Menu_MenuNavigate"		"Navegar"
+			"Action_Menu_MenuUp"		"Para cima"
+			"Action_Menu_MenuDown"		"Para baixo"
+			"Action_Menu_MenuLeft"		"Para a esquerda"
+			"Action_Menu_MenuRight"		"Para a direita"
+			"Action_Menu_MenuConfirm"		"Confirmar"
+			"Action_Menu_MenuBack"		"Voltar"
+			"Action_Menu_MenuPause"		"Pausar / retomar"
+		}
+	}
+}
