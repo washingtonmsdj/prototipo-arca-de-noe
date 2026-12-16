@@ -77,11 +77,11 @@ export function ServiceZones() {
     <group name="Areas_Servico_Planejadas" userData={{ noCollision: true }}>
       <instancedMesh ref={padRef} args={[undefined, undefined, zones.length]} receiveShadow>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial roughness={1} vertexColors />
+        <meshStandardMaterial roughness={1} />
       </instancedMesh>
       <instancedMesh ref={crateRef} args={[undefined, undefined, crateZones.length]} castShadow receiveShadow>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial roughness={.9} vertexColors />
+        <meshStandardMaterial roughness={.9} />
       </instancedMesh>
     </group>
   )

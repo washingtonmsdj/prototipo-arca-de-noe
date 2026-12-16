@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "assets:optimize": "node scripts/optimize-assets.mjs",
+    "assets:check": "node scripts/optimize-assets.mjs --check"
   },
   "dependencies": {
     "@react-three/fiber": "9.7.0",
@@ -18,10 +20,14 @@
     "three": "0.180.0"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
     "@types/react": "19.2.0",
     "@types/react-dom": "19.2.0",
     "@types/three": "0.180.0",
     "@vitejs/plugin-react": "5.0.4",
+    "meshoptimizer": "^1.2.0",
     "typescript": "5.9.2",
     "vite": "7.1.7",
     "vitest": "3.2.4"

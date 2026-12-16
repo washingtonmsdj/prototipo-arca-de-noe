@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "coordinateSystem": "Y-up",
   "unit": "metre",
   "assets": [
@@ -8,23 +8,52 @@
       "url": "/assets/arca/arca-exterior-runtime-v1.glb",
       "source": "concepts/arca/arca-exterior-beta-v9-cobertura.blend",
       "role": "completed-visual",
-      "nominalHullDimensions": { "length": 135, "width": 22.5, "height": 13.5 },
-      "notes": "Exterior v9 com rampa e dobradiça preservada; materiais PBR básicos. Texturas procedurais Blender ainda precisam de bake."
+      "nominalHullDimensions": {
+        "length": 135,
+        "width": 22.5,
+        "height": 13.5
+      },
+      "notes": "Exterior v9 com rampa e dobradiça preservada. GLB sem UV (só POSITION/NORMAL): madeira e betume são procedurais em shader no runtime (src/arca/wood-material.ts), sem textura/bake.",
+      "bytes": 5307908,
+      "compression": "EXT_meshopt_compression",
+      "optimizedBy": "scripts/optimize-assets.mjs (npm run assets:optimize)"
+    },
+    {
+      "id": "arca-interior-runtime-v1",
+      "url": "/assets/arca/arca-interior-runtime-v1.glb",
+      "source": null,
+      "role": "interior-visual",
+      "bytes": 380560,
+      "compression": "EXT_meshopt_compression",
+      "optimizedBy": "scripts/optimize-assets.mjs (npm run assets:optimize)",
+      "notes": "Interior: 381 recintos legados (INF/MED/SUP-BB/BE-*) removidos do clone em runtime (já eram ocultos/sem colisão; plano calculado é a fonte) e 3 meshes visíveis fundidas em 1 draw call. Sem fonte pristine fora de public/: original pré-otimização só no histórico git."
     },
     {
       "id": "arca-modular-v1",
       "url": "/assets/arca/arca-modular-v1.glb",
       "source": "concepts/arca/arca-modular-v1.glb",
-      "bounds": { "length": 269, "width": 39.84, "height": 21.72 },
+      "bounds": {
+        "length": 269,
+        "width": 39.84,
+        "height": 21.72
+      },
       "role": "construction-reference",
-      "notes": "Kit legado reservado para construção futura. Escala inconsistente; requer correção antes de uso. Não carregado na página /arca."
+      "notes": "Kit legado reservado para construção futura. Escala inconsistente; requer correção antes de uso. Não carregado na página /arca.",
+      "bytes": 6158616
     },
     {
       "id": "terreno-canteiro-v2",
       "url": "/assets/arca/terreno-canteiro-v2.glb",
       "source": "concepts/arca/terreno-canteiro-v2.glb",
-      "bounds": { "length": 420, "width": 322.18, "height": 35.65 },
-      "notes": "Canteiro com terreno, água, passarelas, estoque de madeira, oficina e área de montagem."
+      "bounds": {
+        "length": 420,
+        "width": 322.18,
+        "height": 35.65
+      },
+      "notes": "Canteiro com terreno, água, passarelas, estoque de madeira, oficina e área de montagem.",
+      "bytes": 276148,
+      "compression": "EXT_meshopt_compression",
+      "optimizedBy": "scripts/optimize-assets.mjs (npm run assets:optimize)"
     }
   ],
   "runtime": {
@@ -32,7 +61,14 @@
     "renderLayer": "static-architecture",
     "page": "/arca",
     "doorNode": "PORTA_ARCA_DOBRADICA_ANIMADA",
-    "doorPivot": [-58, 4.85, 11.55],
-    "doorOpenRotationY": -1.5707963267948966
+    "doorPivot": [
+      -58,
+      4.85,
+      11.55
+    ],
+    "doorOpenRotationY": -1.5707963267948966,
+    "meshoptDecoder": "three/examples/jsm/libs/meshopt_decoder.module.js (setMeshoptDecoder em ArcaScene.tsx)",
+    "exteriorDrawCalls": "Join visual em runtime (buildMergedVisual em src/arca/collision-proxy.ts): exterior 1.127 -> 28 (17 da porta + 11 grupos; 1.110 proxies invisíveis de colisão, 142 andáveis incluídos), interior 3 visíveis -> 1 (381 legados removidos do clone), terreno 554 -> 12 (grade de 105 m). GLBs+ambiente ~1.684 -> ~48 draw calls visíveis. Guardas da rampa (RampAccess): 102 meshes -> 1 InstancedMesh com tom por peça, colisão exata por instância. Madeira/betume procedurais em shader (wood-material.ts): 0 bytes, 0 draw calls. Estimativa validada por npm run assets:check; colisão provada em src/arca/collision-proxy.test.ts.",
+    "assetsCheck": "npm run assets:check"
   }
 }

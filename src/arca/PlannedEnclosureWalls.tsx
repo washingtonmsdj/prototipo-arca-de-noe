@@ -52,7 +52,7 @@ export function PlannedEnclosures() {
       userData={{ noCollision: true, planned: true }}
     >
       <boxGeometry args={[1, 1, 1]} />
-      <meshStandardMaterial roughness={.92} metalness={0} vertexColors />
+      <meshStandardMaterial roughness={.92} metalness={0} />
     </instancedMesh>
   )
 }
