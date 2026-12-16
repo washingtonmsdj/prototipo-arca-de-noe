@@ -1,0 +1,8 @@
+node_modules/
+app-dist/
+release/
+steam_appid.txt
+*.dll
+build-info.json
+release-demo/
+electron-builder.demo.json

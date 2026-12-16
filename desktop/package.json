@@ -1,0 +1,93 @@
+{
+  "build": {
+    "appId": "br.com.ordax.arca-de-noe",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "lib/**",
+      "steam/**",
+      "steam-input/**",
+      "app-dist/**",
+      "package.json"
+    ],
+    "linux": {
+      "category": "Game",
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "dir"
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "productName": "Arca de Noe",
+    "win": {
+      "artifactName": "ArcaDeNoe-${version}-win64",
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "dir"
+        }
+      ],
+      "icon": "build/icon.ico"
+    }
+  },
+  "description": "Shell desktop (Electron) da Arca de Noé para Steam. Empacota o dist do Vite; entrada do jogo é /arca.",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "main": "main.cjs",
+  "name": "arca-de-noe-desktop",
+  "optionalDependencies": {
+    "steamworks.js": "^0.4.0"
+  },
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check-syntax.cjs && node scripts/make-achievement-icons.cjs --check && node scripts/make-steam-input.cjs --check && node ../scripts/qa-gate.mjs --only=desktop && node scripts/prepare-dist.cjs --dry-run",
+    "dist:linux": "npm run prepare-dist && electron-builder --linux dir --x64",
+    "dist:win": "npm run prepare-dist && electron-builder --win dir --x64",
+    "prepare-dist": "node scripts/prepare-dist.cjs",
+    "start": "npm run prepare-dist && electron .",
+    "test": "node ../scripts/qa-gate.mjs --only=desktop",
+    "icon": "node scripts/make-icon.cjs",
+    "build:win:ci": "node scripts/build-windows-ci.cjs",
+    "prepare-dist:demo": "node scripts/prepare-dist.cjs --edition demo",
+    "start:demo": "npm run prepare-dist:demo && electron .",
+    "dist:win:demo": "npm run prepare-dist:demo && node scripts/build-demo.cjs --win",
+    "dist:linux:demo": "npm run prepare-dist:demo && node scripts/build-demo.cjs --linux",
+    "steam-input": "node scripts/make-steam-input.cjs",
+    "achievement-icons": "node scripts/make-achievement-icons.cjs",
+    "launch:check": "node scripts/launch-readiness.cjs",
+    "launch:checklist": "node scripts/launch-readiness.cjs --checklist",
+    "capture:press-kit": "node scripts/capture-press-kit.mjs",
+    "capsules": "python3 scripts/make-capsules.py",
+    "owner:checklist": "node scripts/owner-checklist.cjs",
+    "demo:check": "node scripts/demo-readiness.cjs",
+    "steampipe:templates": "node scripts/steampipe-templates.cjs",
+    "hardware:test-plan": "node scripts/hardware-test-plan.cjs",
+    "system:requirements": "node scripts/system-requirements.cjs",
+    "demo:page": "node scripts/demo-page.cjs",
+    "content:survey": "node scripts/content-survey.cjs",
+    "ai:inventory": "node scripts/ai-content-inventory.cjs",
+    "post-launch:plan": "node scripts/post-launch-plan.cjs",
+    "page:submission-checklist": "node scripts/store-page-submission.cjs",
+    "wishlist:plan": "node scripts/wishlist-plan.cjs",
+    "press:plan": "node scripts/press-creators-plan.cjs",
+    "accessibility:store": "node scripts/accessibility-store.cjs",
+    "localization:store": "node scripts/localization-store.cjs",
+    "pricing:plan": "node scripts/pricing-plan.cjs",
+    "name:plan": "node scripts/name-trademark-plan.cjs",
+    "build:budget": "node scripts/build-budget.cjs",
+    "licenses:external": "node scripts/external-asset-licenses.cjs"
+  },
+  "version": "0.1.0"
+}

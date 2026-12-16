@@ -1,0 +1,99 @@
+{
+  "geradoEm": "2026-12-16T08:36:18.644Z",
+  "modo": "manifest-only (sem recaptura)",
+  "animalsTemporary": true,
+  "finalArtClaimAllowed": false,
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "ressalva": "Rótulos regenerados do plano vigente. Captura mantida de execução anterior não prova a build atual; imagem final da página Steam: refazer em GPU real (PC do dono), 1920x1080, qualidade alta. Animais atuais temporários (dono, 2026-12-16): captura com animal/recinto prova cena/legibilidade, sem anunciar a modelagem atual como arte final.",
+  "capturas": [
+    {
+      "id": "titulo",
+      "file": "01-titulo.png",
+      "scene": "Título/HUD sobre a cena (PAGINA-STEAM §5, cena 5)",
+      "steps": [
+        "abrir /arca",
+        "aguardar o carregamento terminar e o menu do título"
+      ],
+      "honest": "menu real da build sobre a arca finalizada pausada atrás",
+      "status": "anterior-mantida",
+      "bytes": 628469,
+      "arquivoGeradoEm": "2026-12-15T03:50:57.400Z",
+      "nota": "arquivo de captura anterior mantido; não é prova nova desta build"
+    },
+    {
+      "id": "arca-rampa",
+      "file": "02-arca-rampa.png",
+      "scene": "Spawn na rampa, Noé de costas para a porta (cena 2)",
+      "steps": [
+        "Novo jogo",
+        "aguardar o HUD de exploração (Explore a arca finalizada)"
+      ],
+      "honest": "spawn na exploração padrão da arca finalizada, HUD real sem objetivo de obra; a história (obra/embarque) roda no modo construção e não é o que esta captura mostra",
+      "status": "sem-arquivo"
+    },
+    {
+      "id": "codice",
+      "file": "03-codice.png",
+      "scene": "Códice aberto (cena 9)",
+      "steps": [
+        "pausa (Esc)",
+        "Códice",
+        "abrir um verbete desbloqueado"
+      ],
+      "honest": "verbetes e selos T/I/R/E reais da build; bloqueado segue ???",
+      "status": "sem-arquivo"
+    },
+    {
+      "id": "diario",
+      "file": "04-diario.png",
+      "scene": "Diário da família",
+      "steps": [
+        "pausa (Esc)",
+        "Diário da família"
+      ],
+      "honest": "entradas reais por beat; página futura segue 'ainda não escrita'",
+      "status": "sem-arquivo"
+    },
+    {
+      "id": "ordens",
+      "file": "05-ordens.png",
+      "scene": "Ordens da família (modo construção)",
+      "steps": [
+        "ligar o modo construção (Configurações → Desenvolvimento)",
+        "pausa (Esc)",
+        "Ordens da família"
+      ],
+      "honest": "painel de ação só existe no modo construção — fora dele a pausa não oferece Ordens; captura de modo dev/história, não do padrão de exploração, e do painel, não da execução na cena",
+      "status": "sem-arquivo"
+    }
+  ],
+  "bloqueadas": [
+    {
+      "scene": "Exterior inteiro do canteiro, câmera afastada (cena 1)",
+      "reason": "sem controle de câmera livre na build; o spawn é fixo na rampa. Capturar no PC do dono quando houver câmera de foto ou afastamento."
+    },
+    {
+      "scene": "Interior: pavimento com recintos e animais (cena 3)",
+      "reason": "exige andar até o interior com WASD; em render por software o deslocamento é lento demais para enquadrar com prova. PC do dono."
+    },
+    {
+      "scene": "Viveiros de aves no pavimento superior (cena 4)",
+      "reason": "idem cena 3: deslocamento longo em software, sem prova de enquadramento."
+    },
+    {
+      "scene": "Construção em andamento (cena 6)",
+      "reason": "construção já executada na cena pelo contrato (379 módulos), mas capturar exige partida progredida e render estável; em software na VM o screenshot estoura timeout/crash. Capturar em GPU real."
+    },
+    {
+      "scene": "Embarque: fila de animais na rampa (cena 7)",
+      "reason": "chegada ordenada já integrada à cena (embarkNextAnimal), mas capturar exige obra/recintos prontos na partida e render estável; em software na VM não rendeu prova. Capturar em GPU real."
+    },
+    {
+      "scene": "Chuva/anoitecer no canteiro (cena 8)",
+      "reason": "clima/hora já ligados ao estado real (chuva da viagem, entardecer), mas capturar exige partida progredida até a chuva e render estável em GPU real; em software na VM não rendeu prova."
+    }
+  ]
+}

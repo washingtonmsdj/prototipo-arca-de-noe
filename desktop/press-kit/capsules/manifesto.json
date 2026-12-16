@@ -1,0 +1,58 @@
+{
+  "status": "rascunho-conceito-nao-publicar",
+  "animalsTemporary": true,
+  "finalArtClaimAllowed": false,
+  "ressalva": "Cápsulas derivadas da arte de conceito para montar a página em rascunho e conferir legibilidade. Não é gameplay, não é captura da build e não deve ser publicada como cápsula final. Final: captura da build em GPU real ou arte de loja declarada (docs/PAGINA-STEAM.md §5). Animais atuais temporários (dono, 2026-12-16): cápsula final com animal prova cena/legibilidade, sem anunciar a modelagem atual como arte final.",
+  "geradoPor": "python3 desktop/scripts/make-capsules.py",
+  "capsulas": [
+    {
+      "file": "header-920x430.png",
+      "width": 920,
+      "height": 430,
+      "status": "rascunho-conceito-nao-publicar",
+      "fonte": "concepts/arca/arca-concept-v1.png (arte de conceito)"
+    },
+    {
+      "file": "small-462x174.png",
+      "width": 462,
+      "height": 174,
+      "status": "rascunho-conceito-nao-publicar",
+      "fonte": "concepts/arca/arca-concept-v1.png (arte de conceito)"
+    },
+    {
+      "file": "main-1232x706.png",
+      "width": 1232,
+      "height": 706,
+      "status": "rascunho-conceito-nao-publicar",
+      "fonte": "concepts/arca/arca-concept-v1.png (arte de conceito)"
+    },
+    {
+      "file": "hero-1232x706.png",
+      "width": 1232,
+      "height": 706,
+      "status": "rascunho-conceito-nao-publicar",
+      "fonte": "concepts/arca/arca-concept-v1.png (arte de conceito)"
+    },
+    {
+      "file": "vertical-748x896.png",
+      "width": 748,
+      "height": 896,
+      "status": "rascunho-conceito-nao-publicar",
+      "fonte": "concepts/arca/arca-concept-v1.png (arte de conceito)"
+    },
+    {
+      "file": "library-600x900.png",
+      "width": 600,
+      "height": 900,
+      "status": "rascunho-conceito-nao-publicar",
+      "fonte": "concepts/arca/arca-concept-v1.png (arte de conceito)"
+    },
+    {
+      "file": "logo-1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "status": "rascunho-conceito-nao-publicar",
+      "fonte": "tipografia provisória sobre transparente"
+    }
+  ]
+}
