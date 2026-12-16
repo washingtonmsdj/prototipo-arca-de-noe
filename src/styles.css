@@ -3,6 +3,9 @@
   color: #eef2e7;
   background: #111711;
   font-synthesis: none;
+  /* Casca escura: sem isto lista do select, scrollbar dos
+     painéis e checkbox/range nascem no esquema claro do sistema. */
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -133,4 +136,1214 @@ dd { margin: 3px 0 0; font-size: 12px; }
   color: #f0b5aa;
   font-size: 11px;
   line-height: 1.4;
+}
+
+/* --- Casca de jogo (src/ui/GameShell.tsx): título, HUD, pausa, configurações --- */
+
+.game-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 6vw, 72px);
+  background: linear-gradient(90deg, rgba(10, 14, 10, .88) 0%, rgba(10, 14, 10, .55) 46%, rgba(10, 14, 10, 0) 78%);
+}
+.game-eyebrow {
+  margin: 0 0 10px;
+  color: #c9b083;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.game-logo {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(44px, 8vw, 84px);
+  font-weight: 600;
+  line-height: 1.02;
+  color: #f3ead6;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, .55);
+}
+.game-tagline { margin: 14px 0 34px; color: #d8dcc9; font-size: 14px; }
+.game-title-foot { margin: 30px 0 0; max-width: 420px; color: #aeb8a2; font-size: 12px; line-height: 1.55; }
+
+.game-menu { display: grid; gap: 8px; width: min(340px, 100%); }
+.game-menu-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 1px solid rgba(238, 242, 231, .16);
+  border-radius: 12px;
+  background: rgba(24, 33, 24, .82);
+  color: #eff3ea;
+  font-size: 15px;
+  text-align: left;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+}
+.game-menu-item:hover:not(:disabled), .game-menu-item:focus-visible { background: #394a35; }
+.game-menu-note { color: #aeb8a2; font-size: 11px; white-space: nowrap; }
+/* Nota longa do modo de jogo quebra dentro do item, sem estourar. */
+.game-menu-item .game-menu-note { white-space: normal; text-align: right; line-height: 1.4; }
+.game-menu-warning { margin: 0; color: #f0c9a8; font-size: 12px; line-height: 1.5; }
+/* Aviso de gravação no título: coluna flex esticava a linha
+   inteira; mesma largura do menu/rodapé, respiro antes dele. */
+.game-title .game-menu-warning { max-width: 420px; margin: 0 0 14px; }
+.game-menu-link { font-size: 13px; color: #bfc9b8; }
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(8, 12, 8, .55);
+  backdrop-filter: blur(4px);
+}
+.game-card {
+  width: min(380px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 24px;
+  border: 1px solid rgba(238, 242, 231, .16);
+  border-radius: 18px;
+  background: rgba(18, 25, 18, .94);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .4);
+}
+.game-card-title {
+  margin: 0 0 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #f3ead6;
+}
+.game-card .game-menu { width: 100%; }
+.game-card label { margin-top: 16px; }
+.game-card > .game-menu-item { width: 100%; margin-top: 22px; }
+.game-card-note { display: block; margin-top: 14px; color: #98a491; font-size: 11px; line-height: 1.5; }
+.game-card > .game-card-note { margin-top: 2px; }
+
+.game-hud { position: absolute; inset: 0; pointer-events: none; }
+.game-hud button { pointer-events: auto; }
+.game-hud-objective {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  max-width: min(380px, calc(100vw - 110px));
+  padding: 11px 14px;
+  border: 1px solid rgba(238, 242, 231, .13);
+  border-radius: 14px;
+  background: rgba(16, 23, 16, .72);
+  color: #dfe6d4;
+  font-size: 12px;
+  line-height: 1.5;
+  backdrop-filter: blur(10px);
+}
+.game-hud-label {
+  display: block;
+  margin-bottom: 3px;
+  color: #c9b083;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.game-hud-pause {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(16, 23, 16, .72);
+  backdrop-filter: blur(10px);
+}
+.game-hud-interact {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: rgba(16, 23, 16, .85);
+  font-size: 14px;
+  backdrop-filter: blur(10px);
+}
+.game-hud-interact kbd {
+  padding: 3px 9px;
+  border: 1px solid rgba(238, 242, 231, .35);
+  border-bottom-width: 3px;
+  border-radius: 7px;
+  background: #2c3a2a;
+  font: inherit;
+  font-weight: 800;
+}
+.game-hud-bottom {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  display: flex;
+  /* Avisos do tick somam (na viagem, seis selos longos ao
+     mesmo tempo): sem quebra, espremiam o texto em pílulas
+     altas ou estouravam a largura da janela/Deck. Quebrando,
+     empilham p/ cima; o atalho segue à direita pelo
+     margin-left auto, sem space-between espalhar as linhas. */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.game-hud-controls {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(16, 23, 16, .62);
+  color: #c3cdb6;
+  font-size: 11px;
+  backdrop-filter: blur(8px);
+}
+.game-hud-chip { margin-left: auto; border-radius: 999px; background: rgba(16, 23, 16, .72); font-size: 12px; }
+/* Aviso do carro atolado: mesmo selo dos controles, mas não some
+   no estreito como eles — é estado acionável, não dica. Teto de
+   largura p/ o selo longo não passar da janela estreita. */
+.game-hud-notice {
+  max-width: min(420px, calc(100vw - 36px));
+  padding: 8px 12px;
+  border: 1px solid rgba(201, 176, 131, .45);
+  border-radius: 999px;
+  background: rgba(16, 23, 16, .85);
+  color: #f3ead6;
+  font-size: 12px;
+  backdrop-filter: blur(8px);
+}
+/* Selo clicável abre o painel da decisão: botão com a mesma
+   cara do selo de leitura, sem a fonte padrão do navegador. */
+button.game-hud-notice { font: inherit; text-align: left; cursor: pointer; }
+
+/* HUD de embarque (rodada 10): grupos/unidades por pavimento, canto
+   superior direito abaixo do botão de pausa. */
+.embark-hud {
+  position: absolute;
+  top: 74px;
+  right: 18px;
+  max-width: min(300px, calc(100vw - 36px));
+  padding: 11px 14px;
+  border: 1px solid rgba(238, 242, 231, .13);
+  border-radius: 14px;
+  background: rgba(16, 23, 16, .72);
+  color: #dfe6d4;
+  font-size: 12px;
+  line-height: 1.5;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+}
+.embark-decks { list-style: none; margin: 6px 0 0; padding: 0; }
+.embark-decks li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #c3cdb6;
+}
+.embark-next { margin: 6px 0 0; }
+.embark-waiting { display: block; margin: 2px 0 0; color: #c9b083; }
+
+@media (max-width: 640px) {
+  .game-hud-controls { display: none; }
+  .game-hud-objective { max-width: calc(100vw - 96px); }
+  .game-title { background: linear-gradient(180deg, rgba(10, 14, 10, .88), rgba(10, 14, 10, .35)); }
+}
+
+/* --- Rodada 2: loading, slots de save, foco de gamepad/teclado --- */
+
+.game-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(10, 14, 10, .92), rgba(10, 14, 10, .78));
+  text-align: center;
+}
+.game-loading-bar {
+  width: min(420px, 100%);
+  height: 10px;
+  border: 1px solid rgba(238, 242, 231, .22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .07);
+  overflow: hidden;
+}
+.game-loading-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #98b07d, #c9b083);
+  transition: width .25s ease;
+}
+.game-loading-label { margin: 0; color: #d8dcc9; font-size: 13px; }
+.game-loading .game-menu-item { width: auto; }
+
+.game-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: min(520px, 100%);
+  margin-bottom: 14px;
+}
+.game-slot {
+  display: grid;
+  gap: 2px;
+  min-width: 140px;
+  padding: 10px 14px;
+  border: 1px solid rgba(238, 242, 231, .16);
+  border-radius: 12px;
+  background: rgba(24, 33, 24, .72);
+  color: #eff3ea;
+  font-size: 14px;
+  text-align: left;
+  backdrop-filter: blur(10px);
+}
+.game-slot:hover { background: #394a35; }
+.game-slot-active {
+  border-color: #c9b083;
+  background: rgba(57, 74, 53, .92);
+  box-shadow: 0 0 0 1px #c9b083 inset;
+}
+.game-slot-rename { width: min(340px, 100%); margin: 0 0 14px; }
+.game-slot-rename input {
+  padding: 10px 12px;
+  border: 1px solid rgba(238, 242, 231, .18);
+  border-radius: 10px;
+  background: rgba(24, 33, 24, .85);
+  color: #eff3ea;
+  font: inherit;
+}
+
+/* Foco visível de verdade: é o cursor de quem navega de gamepad/teclado. */
+.game-menu-item:focus-visible,
+.game-slot:focus-visible,
+.plan-tab:focus-visible,
+.controller-warning button:focus-visible,
+.game-hud button:focus-visible,
+.game-card select:focus-visible,
+.game-card input:focus-visible,
+.game-slot-rename input:focus-visible {
+  outline: 3px solid #c9b083;
+  outline-offset: 2px;
+  background: #394a35;
+}
+
+/* --- Rodada 3: códice, ordens da família, acessibilidade --- */
+
+/* Escala de fonte da UI: zoom nos contêineres da casca (Chromium/Electron/
+   Deck); a cena 3D não escala. */
+.game-title, .game-overlay, .game-hud, .game-loading, .embark-hud { zoom: var(--ui-font-scale, 1); }
+
+.game-settings-subtitle {
+  margin: 24px 0 4px;
+  color: #c9b083;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.game-settings-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.game-settings-check input { width: 18px; height: 18px; accent-color: #98b07d; }
+
+.codex-card, .orders-card { width: min(860px, 100%); }
+.codex-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.codex-seal {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid rgba(238, 242, 231, .3);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.codex-seal-t { background: #44543a; color: #f0f4e4; }
+.codex-seal-i { background: #4a4433; color: #f3ead6; }
+.codex-seal-r { background: #453a4d; color: #ece4f4; }
+.codex-seal-e { background: #33424d; color: #e0ecf4; }
+.codex-search { margin: 0 0 12px; }
+.codex-search input {
+  padding: 10px 12px;
+  border: 1px solid rgba(238, 242, 231, .18);
+  border-radius: 10px;
+  background: rgba(24, 33, 24, .85);
+  color: #eff3ea;
+  font: inherit;
+}
+.codex-categories { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.codex-category { padding: 7px 12px; border-radius: 999px; font-size: 12px; }
+.codex-category-active { border-color: #c9b083; background: #394a35; box-shadow: 0 0 0 1px #c9b083 inset; }
+.codex-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.4fr);
+  gap: 16px;
+  align-items: start;
+}
+.codex-list {
+  display: grid;
+  gap: 6px;
+  max-height: 46vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.codex-entry-button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 13px;
+}
+.codex-entry-active { border-color: #c9b083; background: #394a35; }
+/* Detalhe rolável focável (teclado/controle rolam), como a lista
+   ao lado: mesma altura máxima dela. */
+.codex-detail { min-height: 180px; max-height: 46vh; overflow-y: auto; padding-right: 2px; }
+.codex-detail h3 {
+  margin: 0 0 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #f3ead6;
+}
+.codex-reference { margin: 0 0 10px; color: #c9b083; font-size: 12px; font-weight: 700; }
+.codex-block { margin: 0 0 12px; color: #dfe6d4; font-size: 14px; line-height: 1.6; }
+.codex-block-seals { display: flex; gap: 6px; margin-bottom: 5px; }
+@media (max-width: 700px) {
+  .codex-layout { grid-template-columns: 1fr; }
+  .codex-list, .codex-detail { max-height: 30vh; }
+}
+
+.orders-objective { position: static; max-width: none; margin-bottom: 12px; }
+.orders-objective-detail { display: block; margin-top: 4px; color: #aeb8a2; }
+.orders-list { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.orders-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(238, 242, 231, .12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .04);
+}
+.orders-who { display: grid; gap: 3px; }
+/* Título de seção dentro da linha (ajuda): sem a margem de
+   seção das configurações, a linha já separa. */
+.orders-who .game-settings-subtitle { margin: 0; }
+.orders-order { margin: 0; min-width: min(260px, 55%); }
+/* Rótulo/contagem só p/ leitor de tela: fora da vista sem sair
+   da árvore de acessibilidade (descrição da aba da planta). */
+.orders-order-label, .plan-deck-count, .hud-sr-status, .entry-list-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 640px) {
+  .orders-row { flex-direction: column; align-items: stretch; }
+  .orders-order { min-width: 0; }
+}
+
+/* Foco visível também nos painéis novos (cursor de gamepad/teclado). */
+.codex-category:focus-visible,
+.codex-entry-button:focus-visible,
+.codex-search input:focus-visible,
+.orders-row select:focus-visible,
+.game-settings-check input:focus-visible {
+  outline: 3px solid #c9b083;
+  outline-offset: 2px;
+  background: #394a35;
+}
+
+/* Contraste alto: fundo sólido, texto máximo, foco amarelo grosso. */
+.a11y-contrast .game-title,
+.a11y-contrast .game-loading { background: #000; }
+.a11y-contrast .game-overlay { background: rgba(0, 0, 0, .88); backdrop-filter: none; }
+.a11y-contrast .game-card,
+.a11y-contrast .game-menu-item,
+.a11y-contrast .game-slot,
+.a11y-contrast .game-hud-objective,
+.a11y-contrast .embark-hud,
+.a11y-contrast .game-hud-controls,
+.a11y-contrast .game-hud-notice,
+.a11y-contrast .game-hud-chip,
+.a11y-contrast .game-hud-pause,
+.a11y-contrast .game-hud-interact,
+.a11y-contrast .codex-entry-button,
+.a11y-contrast .orders-row {
+  background: #000;
+  color: #fff;
+  border-color: #fff;
+  backdrop-filter: none;
+}
+.a11y-contrast .game-logo,
+.a11y-contrast .game-card-title,
+.a11y-contrast .codex-detail h3,
+.a11y-contrast .codex-block,
+.a11y-contrast .game-tagline,
+.a11y-contrast .game-title-foot,
+.a11y-contrast .game-menu-note,
+.a11y-contrast .game-card-note,
+.a11y-contrast .game-eyebrow,
+.a11y-contrast .game-hud-label,
+.a11y-contrast .codex-reference { color: #fff; }
+.a11y-contrast .codex-seal { background: #000; color: #fff; border-color: #fff; }
+.a11y-contrast :focus-visible { outline: 4px solid #ffd60a !important; outline-offset: 2px; }
+
+/* Reduzir movimento: sem transições/animações da casca. */
+.a11y-reduce-motion *,
+.a11y-reduce-motion *::before,
+.a11y-reduce-motion *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+/* A preferência do sistema vale como a opção do jogo: sem isto
+   só a barra de carregamento parava e o toast seguia deslizando. */
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *,
+  .app-shell *::before,
+  .app-shell *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- Rodada 4: diário da família, HUD da viagem, toast do códice --- */
+
+.journal-card { width: min(860px, 100%); }
+.journal-intro { margin: 0 0 14px; font-size: 12px; }
+.journal-date {
+  margin: 0 0 4px;
+  color: #aeb8a2;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.journal-body { font-family: Georgia, "Times New Roman", serif; font-size: 16px; }
+
+.voyage-preview-card { width: min(520px, 100%); }
+.voyage-hud {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid rgba(238, 242, 231, .14);
+  border-radius: 16px;
+  background: rgba(16, 23, 16, .78);
+  color: #dfe6d4;
+  font-size: 13px;
+  line-height: 1.5;
+  backdrop-filter: blur(10px);
+}
+.voyage-hud-head { display: grid; gap: 2px; }
+.voyage-hud-head strong { font-size: 16px; color: #f3ead6; }
+.voyage-hud-task { color: #c3cdb6; }
+.voyage-rounds {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.voyage-round {
+  display: grid;
+  gap: 1px;
+  padding: 7px 9px;
+  border: 1px solid rgba(238, 242, 231, .12);
+  border-radius: 10px;
+  color: #aeb8a2;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+.voyage-round-atual { border-color: #c9b083; background: #394a35; color: #eff3ea; }
+.voyage-round-cumprida { color: #c3cdb6; }
+.voyage-round-state { font-size: 10px; text-transform: none; opacity: .85; }
+.voyage-provision, .voyage-birds, .voyage-energy { margin: 0; }
+.voyage-ration { display: grid; gap: 3px; }
+.voyage-ration label { margin: 0; }
+.voyage-ration-note { color: #aeb8a2; font-size: 11px; }
+@media (max-width: 560px) {
+  .voyage-rounds { grid-template-columns: repeat(2, 1fr); }
+}
+
+.codex-toast {
+  position: absolute;
+  right: 18px;
+  bottom: 64px;
+  z-index: 20;
+  display: grid;
+  gap: 3px;
+  width: min(320px, calc(100vw - 36px));
+  padding: 13px 15px;
+  border: 1px solid rgba(201, 176, 131, .45);
+  border-radius: 14px;
+  background: rgba(16, 23, 16, .92);
+  color: #dfe6d4;
+  font-size: 13px;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(10px);
+  zoom: var(--ui-font-scale, 1);
+  animation: codex-toast-in .25s ease;
+}
+@keyframes codex-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.codex-toast-label { font-weight: 700; color: #f3ead6; }
+/* Toast de conquista: mesmo canto do de verbete; sobe só quando o
+   de verbete também está na tela, p/ não flutuar com vão sozinho. */
+.achievement-toast { bottom: 64px; }
+.achievement-toast:has(+ .codex-toast > .codex-toast-label:not(:empty)) {
+  bottom: 186px;
+}
+.codex-toast-reference { color: #c9b083; font-size: 11px; font-weight: 700; }
+.codex-toast-actions { display: flex; gap: 8px; margin-top: 8px; }
+.codex-toast-actions button { padding: 8px 12px; border-radius: 999px; font-size: 12px; }
+.codex-toast-open { border-color: #c9b083; background: #394a35; }
+
+.codex-toast button:focus-visible,
+.voyage-hud select:focus-visible {
+  outline: 3px solid #c9b083;
+  outline-offset: 2px;
+  background: #394a35;
+}
+
+/* Contraste alto também nos painéis da rodada 4. */
+.a11y-contrast .voyage-hud,
+.a11y-contrast .codex-toast,
+.a11y-contrast .voyage-round,
+.a11y-contrast .codex-toast-actions button {
+  background: #000;
+  color: #fff;
+  border-color: #fff;
+  backdrop-filter: none;
+}
+.a11y-contrast .voyage-hud-head strong,
+.a11y-contrast .voyage-hud-task,
+.a11y-contrast .voyage-ration-note,
+.a11y-contrast .journal-date,
+.a11y-contrast .codex-toast-label,
+.a11y-contrast .codex-toast-reference { color: #fff; }
+.a11y-contrast .voyage-round-atual { background: #000; box-shadow: 0 0 0 2px #ffd60a inset; }
+
+/* --- Rodada 6: escolha de versão de save, conquistas/estatísticas --- */
+
+.save-choice-card, .achievements-card { width: min(760px, 100%); }
+.save-choice-intro, .achievements-intro {
+  margin: 0 0 14px;
+  color: #dfe6d4;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.save-choice-notice {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(201, 176, 131, .45);
+  border-radius: 12px;
+  background: rgba(57, 74, 53, .55);
+  color: #eff3ea;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.save-choice-slot { margin: 0 0 18px; }
+.save-choice-slot h3 {
+  margin: 0 0 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #f3ead6;
+}
+.save-choice-slot > p { margin: 0 0 10px; color: #dfe6d4; font-size: 13px; line-height: 1.55; }
+.save-choice-list, .achievements-list, .achievements-stats {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.save-choice-candidate, .achievements-row {
+  padding: 12px;
+  border: 1px solid rgba(238, 242, 231, .12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .04);
+}
+.save-choice-candidate-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: #f3ead6;
+  font-size: 14px;
+}
+.save-choice-summary {
+  margin: 8px 0 12px;
+  padding-left: 18px;
+  color: #c3cdb6;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.save-choice-candidate .game-menu-item { width: 100%; }
+.save-choice-confirm-text { margin: 0 0 10px; color: #f0c9a8; font-size: 13px; line-height: 1.5; }
+.save-choice-actions { display: grid; gap: 8px; }
+
+.achievements-list { max-height: 42vh; overflow-y: auto; padding-right: 2px; }
+/* Lista rolável focável (teclado rola): foco só no contorno,
+   sem pintar a área inteira como botão. */
+.achievements-list:focus-visible, .credits-scroll:focus-visible, .codex-detail:focus-visible, .work-scroll:focus-visible, .plan-scroll:focus-visible {
+  outline: 3px solid #c9b083;
+  outline-offset: 2px;
+}
+.achievements-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: start;
+  gap: 10px;
+  opacity: .72;
+}
+.achievements-reached { opacity: 1; border-color: rgba(201, 176, 131, .45); }
+.achievements-mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(238, 242, 231, .25);
+  border-radius: 999px;
+  color: #c9b083;
+  font-weight: 800;
+}
+.achievements-reached .achievements-mark { background: #394a35; color: #eff3ea; }
+.achievements-text { display: grid; gap: 3px; color: #c3cdb6; font-size: 12px; line-height: 1.5; }
+.achievements-text strong { color: #f3ead6; font-size: 14px; }
+.achievements-stats { margin-top: 10px; }
+.achievements-stats li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid rgba(238, 242, 231, .12);
+  border-radius: 10px;
+  color: #dfe6d4;
+  font-size: 13px;
+}
+.achievements-stats strong { color: #f3ead6; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .achievements-row { grid-template-columns: 28px 1fr; }
+  .achievements-row > .game-menu-note { grid-column: 2; }
+}
+
+/* Foco visível também nos painéis da rodada 6 (cursor de gamepad/teclado). */
+.save-choice-card button:focus-visible,
+.achievements-card button:focus-visible {
+  outline: 3px solid #c9b083;
+  outline-offset: 2px;
+  background: #394a35;
+}
+
+/* Contraste alto também nos painéis da rodada 6. */
+.a11y-contrast .save-choice-candidate,
+.a11y-contrast .achievements-row,
+.a11y-contrast .achievements-stats li,
+.a11y-contrast .save-choice-notice {
+  background: #000;
+  color: #fff;
+  border-color: #fff;
+  backdrop-filter: none;
+}
+.a11y-contrast .save-choice-intro,
+.a11y-contrast .achievements-intro,
+.a11y-contrast .save-choice-slot h3,
+.a11y-contrast .save-choice-slot > p,
+.a11y-contrast .save-choice-candidate-head,
+.a11y-contrast .save-choice-summary,
+.a11y-contrast .save-choice-confirm-text,
+.a11y-contrast .achievements-text,
+.a11y-contrast .achievements-text strong,
+.a11y-contrast .achievements-stats li,
+.a11y-contrast .achievements-stats strong { color: #fff; }
+.a11y-contrast .achievements-row { opacity: 1; }
+.a11y-contrast .achievements-reached { box-shadow: 0 0 0 2px #ffd60a inset; }
+.a11y-contrast .achievements-mark { background: #000; color: #fff; border-color: #fff; }
+
+/* Remapeamento de controles (rodada 7): linhas ação × tecla × controle. */
+.remap-card { width: min(560px, 100%); }
+.remap-set { margin-top: 18px; }
+.remap-set-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.remap-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 7px 0; border-bottom: 1px solid rgba(238, 242, 231, .08);
+}
+.remap-action { color: #e8e2d2; font-size: 14px; }
+.remap-tag {
+  margin-left: 8px; padding: 1px 7px; border-radius: 999px;
+  background: rgba(152, 176, 125, .22); color: #c9d8b4; font-size: 10px;
+}
+.remap-bindings { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.remap-binding {
+  min-width: 52px; padding: 7px 10px; border-radius: 9px; cursor: pointer;
+  border: 1px solid rgba(238, 242, 231, .22); background: rgba(57, 74, 53, .55);
+  color: #f3ead6; font-size: 13px; font-weight: 600;
+}
+.remap-binding:hover:not(:disabled) { background: #394a35; }
+.remap-binding:disabled { opacity: .55; cursor: default; }
+.remap-small {
+  padding: 5px 8px; border-radius: 8px; cursor: pointer;
+  border: 1px solid rgba(238, 242, 231, .16); background: transparent;
+  color: #bfc9b8; font-size: 11px;
+}
+.remap-small:hover:not(:disabled) { background: rgba(57, 74, 53, .6); color: #f3ead6; }
+.remap-small:disabled { opacity: .5; cursor: default; }
+.remap-capture {
+  margin: 12px 0 0; padding: 10px 12px; border-radius: 10px;
+  background: rgba(201, 176, 131, .16); color: #f0dfba; font-size: 13px; line-height: 1.5;
+}
+.remap-card button:focus-visible {
+  outline: 3px solid #c9b083; outline-offset: 2px; background: #394a35;
+}
+.a11y-contrast .remap-row { border-bottom-color: #fff; }
+.a11y-contrast .remap-action, .a11y-contrast .remap-capture { color: #fff; }
+.a11y-contrast .remap-binding, .a11y-contrast .remap-small {
+  background: #000; color: #fff; border-color: #fff;
+}
+.a11y-contrast .remap-tag { background: #000; color: #ffd60a; border: 1px solid #ffd60a; }
+
+/* --- Rodada 11: fim de arco, modo livre e créditos --- */
+.endgame-card, .credits-card { width: min(560px, 100%); }
+.endgame-body { margin: 0 0 14px; font-size: 14px; line-height: 1.65; color: #e6ebdd; }
+.endgame-card .game-eyebrow { margin-bottom: 8px; }
+.endgame-card .game-menu { margin-top: 18px; }
+.endgame-card .game-menu-note { white-space: normal; line-height: 1.5; }
+/* Créditos roláveis focáveis (teclado/controle rolam), como a
+   lista de conquistas: foco só no contorno. */
+.credits-scroll { max-height: 52vh; overflow-y: auto; padding-right: 2px; }
+.credits-section { margin-top: 16px; }
+.credits-section h3 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #c9b083;
+}
+.credits-section p { margin: 0; font-size: 13px; line-height: 1.65; color: #dfe6d4; }
+.a11y-contrast .endgame-body,
+.a11y-contrast .credits-section p,
+.a11y-contrast .credits-section h3 { color: #fff; }
+
+/* --- Rodada 12: rondas do ano dentro no HUD da viagem --- */
+.inside-rounds {
+  display: grid;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(238, 242, 231, .14);
+}
+.inside-rounds-title, .inside-care-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #c9b083;
+}
+.inside-care-title { margin-top: 4px; }
+.inside-choose, .inside-readonly, .inside-care-calm,
+.inside-stores, .inside-vigil { margin: 0; color: #c3cdb6; }
+.inside-tasks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.inside-task {
+  padding: 8px 10px;
+  border: 1px solid rgba(238, 242, 231, .16);
+  border-radius: 10px;
+  background: rgba(24, 33, 24, .72);
+  color: #dfe6d4;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.inside-task-active {
+  border-color: #c9b083;
+  background: #394a35;
+  color: #eff3ea;
+  box-shadow: inset 0 0 0 1px #c9b083;
+}
+.inside-task:disabled { opacity: .45; cursor: default; }
+.inside-perform-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.inside-selected { color: #aeb8a2; font-size: 12px; }
+.inside-perform {
+  padding: 9px 16px;
+  border: 1px solid #c9b083;
+  border-radius: 999px;
+  background: #394a35;
+  color: #eff3ea;
+  font-weight: 700;
+  cursor: pointer;
+}
+.inside-perform:disabled { opacity: .45; cursor: default; }
+.inside-error { margin: 0; color: #e8a598; }
+.inside-receipt {
+  margin: 0;
+  padding: 8px 12px 8px 26px;
+  border: 1px solid rgba(201, 176, 131, .35);
+  border-radius: 10px;
+  background: rgba(24, 33, 24, .72);
+  color: #dfe6d4;
+}
+.inside-care, .inside-family {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.inside-care-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 9px;
+  border: 1px solid rgba(238, 242, 231, .1);
+  border-radius: 9px;
+}
+.inside-care-class { font-weight: 700; color: #f3ead6; }
+.inside-care-signal { color: #c3cdb6; text-align: right; }
+.inside-care-atencao { border-color: rgba(201, 176, 131, .55); }
+.inside-care-atencao .inside-care-signal { color: #e3cf9f; }
+.inside-care-urgente { border-color: rgba(232, 165, 152, .65); }
+.inside-care-urgente .inside-care-signal { color: #e8a598; font-weight: 700; }
+.inside-family {
+  grid-template-columns: repeat(2, 1fr);
+  color: #c3cdb6;
+  font-size: 12px;
+}
+.inside-task:focus-visible, .inside-perform:focus-visible {
+  outline: 3px solid #c9b083;
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .inside-tasks, .inside-family { grid-template-columns: 1fr; }
+  .inside-care-row { display: grid; }
+  .inside-care-signal { text-align: left; }
+}
+.a11y-contrast .inside-task,
+.a11y-contrast .inside-perform,
+.a11y-contrast .inside-receipt,
+.a11y-contrast .inside-care-row {
+  background: #000;
+  color: #fff;
+  border-color: #fff;
+}
+.a11y-contrast .inside-task-active {
+  box-shadow: inset 0 0 0 2px #ffd60a;
+}
+.a11y-contrast .inside-rounds-title,
+.a11y-contrast .inside-care-title,
+.a11y-contrast .inside-choose,
+.a11y-contrast .inside-readonly,
+.a11y-contrast .inside-care-calm,
+.a11y-contrast .inside-stores,
+.a11y-contrast .inside-vigil,
+.a11y-contrast .inside-selected,
+.a11y-contrast .inside-care-class,
+.a11y-contrast .inside-care-signal,
+.a11y-contrast .inside-family,
+.a11y-contrast .inside-error { color: #fff; }
+
+/* Painel de estoque/alimento antes do embarque (rodada 13). */
+.stock-card { max-width: min(560px, calc(100vw - 36px)); }
+.stock-note, .stock-season { color: #c3cdb6; font-size: 13px; line-height: 1.5; }
+.stock-lines { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; }
+.stock-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  border: 1px solid rgba(238, 242, 231, .13);
+  border-radius: 12px;
+  background: rgba(24, 33, 24, .55);
+}
+.stock-food { margin: 0 0 6px; font-weight: 700; }
+.stock-missing { margin: 0 0 6px; color: #c9b083; }
+.stock-ready { margin: 0 0 6px; color: #a9c48d; }
+.stock-actions { display: grid; gap: 8px; margin: 14px 0; }
+.passage-action { display: grid; gap: 8px; margin: 14px 0; }
+.stock-receipt, .orders-receipt, .work-receipt, .passage-receipt, .remap-receipt { color: #a9c48d; }
+.stock-error { color: #e0a08d; }
+.a11y-contrast .stock-note,
+.a11y-contrast .stock-season,
+.a11y-contrast .stock-missing,
+.a11y-contrast .stock-ready,
+.a11y-contrast .stock-receipt,
+.a11y-contrast .orders-receipt,
+.a11y-contrast .work-receipt,
+.a11y-contrast .passage-receipt,
+.a11y-contrast .remap-receipt,
+.a11y-contrast .stock-error { color: #fff; }
+.a11y-contrast .stock-lines li { background: #000; border-color: #fff; }
+
+/* Painel da obra por etapa/módulo (rodada 14). */
+.work-card { max-width: min(620px, calc(100vw - 36px)); max-height: calc(100vh - 48px); overflow-y: auto; }
+/* Resumo rolável focável (teclado/controle rolam), como créditos. */
+.work-scroll { max-height: 52vh; overflow-y: auto; padding-right: 2px; }
+.work-note { color: #c3cdb6; font-size: 13px; line-height: 1.5; }
+.work-total { margin: 10px 0; font-weight: 700; }
+.work-stages, .work-focus { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; }
+.work-stages li, .work-focus li {
+  padding: 10px 12px;
+  border: 1px solid rgba(238, 242, 231, .13);
+  border-radius: 12px;
+  background: rgba(24, 33, 24, .55);
+}
+.work-stage-head { display: flex; justify-content: space-between; gap: 16px; }
+.work-bar { height: 6px; margin: 8px 0; border-radius: 3px; background: rgba(238, 242, 231, .14); overflow: hidden; }
+.work-bar span { display: block; height: 100%; background: #a9c48d; }
+.work-stage-detail { margin: 0; color: #c3cdb6; font-size: 13px; }
+.work-focus-title { margin: 14px 0 0; font-size: 15px; }
+.work-focus li { display: grid; gap: 2px; }
+.work-module-id { color: #9db08d; font-size: 12px; }
+.work-focus-detail { color: #c3cdb6; font-size: 13px; }
+.a11y-contrast .work-note,
+.a11y-contrast .work-stage-detail,
+.a11y-contrast .work-focus-detail,
+.a11y-contrast .work-module-id { color: #fff; }
+.a11y-contrast .work-stages li,
+.a11y-contrast .work-focus li { background: #000; border-color: #fff; }
+.a11y-contrast .work-bar { background: #333; }
+.a11y-contrast .work-bar span { background: #ffd60a; }
+
+/* Planta da arca por pavimento (rodada 15). */
+.plan-card { width: min(680px, 100%); max-width: min(680px, calc(100vw - 36px)); max-height: calc(100vh - 48px); overflow-y: auto; }
+.plan-note { color: #c3cdb6; font-size: 13px; line-height: 1.5; }
+.plan-total { margin: 10px 0; font-weight: 700; }
+.plan-deck-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+.plan-tab { padding: 8px 12px; border-radius: 999px; }
+.plan-tab.active { background: #4a5d3a; border-color: rgba(238, 242, 231, .4); }
+.plan-deck-line { margin: 8px 0; color: #c3cdb6; font-size: 13px; }
+.plan-svg { width: 100%; height: auto; display: block; }
+.plan-hull { fill: rgba(24, 33, 24, .55); stroke: rgba(238, 242, 231, .35); stroke-width: .35; }
+.plan-corridor { stroke: rgba(238, 242, 231, .25); stroke-width: .3; stroke-dasharray: 1.6 1.2; }
+.plan-cell { cursor: pointer; stroke: rgba(10, 14, 10, .65); stroke-width: .18; }
+.plan-cell.selected { stroke: #f3ead6; stroke-width: .45; }
+.plan-cell:focus-visible { stroke: #f3ead6; stroke-width: .6; outline: none; }
+.plan-status-a_bordo { fill: #a9c48d; background: #a9c48d; }
+.plan-status-pronto_para_vir { fill: #d8b36a; background: #d8b36a; }
+.plan-status-recinto_em_obra { fill: rgba(238, 242, 231, .28); background: rgba(238, 242, 231, .28); }
+.plan-status-aguardando_caminho { fill: #8fa8b8; background: #8fa8b8; }
+.plan-status-saiu { fill: rgba(143, 168, 184, .45); background: rgba(143, 168, 184, .45); }
+.plan-selected { margin: 8px 0 0; font-size: 13px; min-height: 1.4em; }
+.plan-section-title { margin: 16px 0 6px; font-size: 15px; }
+.plan-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 13px; color: #c3cdb6; }
+.plan-legend li { display: flex; align-items: center; gap: 8px; }
+.plan-swatch { width: 14px; height: 10px; border-radius: 3px; border: 1px solid rgba(10, 14, 10, .65); flex: none; }
+.plan-list { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+/* Lista da planta rolável focável (teclado/controle rolam), como
+   conquistas/obra: altura própria p/ não empurrar o Voltar. */
+.plan-scroll { max-height: 32vh; overflow-y: auto; padding-right: 2px; }
+.plan-list li {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 8px 12px;
+  border: 1px solid rgba(238, 242, 231, .13);
+  border-radius: 12px;
+  background: rgba(24, 33, 24, .55);
+  font-size: 13px;
+}
+.plan-list-detail { color: #c3cdb6; text-align: right; }
+.plan-module-id { color: #9db08d; font-size: 12px; }
+.a11y-contrast .plan-note,
+.a11y-contrast .plan-deck-line,
+.a11y-contrast .plan-legend,
+.a11y-contrast .plan-list-detail,
+.a11y-contrast .plan-module-id { color: #fff; }
+.a11y-contrast .plan-list li { background: #000; border-color: #fff; }
+.a11y-contrast .plan-hull { fill: #000; stroke: #fff; }
+.a11y-contrast .plan-corridor { stroke: #fff; }
+.a11y-contrast .plan-status-a_bordo { fill: #7dff8a; background: #7dff8a; }
+.a11y-contrast .plan-status-pronto_para_vir { fill: #ffd60a; background: #ffd60a; }
+.a11y-contrast .plan-status-recinto_em_obra { fill: #666; background: #666; }
+.a11y-contrast .plan-status-aguardando_caminho { fill: #6ecbff; background: #6ecbff; }
+.a11y-contrast .plan-status-saiu { fill: #b8b8b8; background: #b8b8b8; }
+.a11y-contrast .plan-tab.active { background: #ffd60a; color: #000; }
+
+/* Guarda de pausa do Deck: aviso no menu de pausa e banner no HUD. */
+/* Feedback vazio (região montada p/ anunciar quando o texto chega):
+   fora do fluxo — sem caixa, margem nem gap de grid. */
+.game-menu-warning:empty, .stock-receipt:empty, .orders-receipt:empty,
+.work-receipt:empty, .passage-receipt:empty,
+.stock-error:empty,
+.inside-error:empty, .inside-receipt:empty, .save-choice-notice:empty,
+.remap-capture:empty, .remap-receipt:empty, .pause-notice:empty,
+.save-choice-confirm-text:empty { position: absolute; }
+/* Toast sem verbete: região montada vazia p/ anunciar quando o
+   rótulo chega — sem caixa nem área de clique/hover. */
+.codex-toast:has(> .codex-toast-label:empty) {
+  width: 0; padding: 0; border: 0; background: none;
+  box-shadow: none; backdrop-filter: none; animation: none;
+  pointer-events: none;
+}
+/* Alerta de controle sem botão (sem aviso ou HUD fechado atrás de
+   overlay): região montada p/ anunciar, caixa recortada da vista
+   sem sair da árvore de acessibilidade. */
+.controller-warning:not(:has(> button)) {
+  clip-path: inset(50%); pointer-events: none;
+}
+.pause-notice {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(216, 179, 106, .55);
+  border-radius: 12px;
+  background: rgba(216, 179, 106, .12);
+  color: #f0dfba;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.controller-warning {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(560px, calc(100vw - 36px));
+  padding: 10px 14px;
+  border: 1px solid rgba(216, 179, 106, .65);
+  border-radius: 12px;
+  background: rgba(24, 20, 12, .92);
+  color: #f0dfba;
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .4);
+  zoom: var(--ui-font-scale, 1);
+}
+.controller-warning-dismiss {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 999px;
+  font-size: 16px;
+  line-height: 1;
+}
+.a11y-contrast .pause-notice {
+  background: #000;
+  border-color: #ffd60a;
+  color: #fff;
+}
+.a11y-contrast .controller-warning {
+  background: #000;
+  border-color: #ffd60a;
+  color: #fff;
+}
+
+/* --- Rodada 16: legendas de som essencial (áudio fase 1 na UI) --- */
+.sound-captions {
+  position: absolute;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  z-index: 18;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  max-width: min(640px, calc(100vw - 36px));
+  pointer-events: none;
+  zoom: var(--ui-font-scale, 1);
+}
+.sound-caption-line {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 8px;
+  color: #f3ead6;
+  font-size: calc(15px * var(--caption-scale, 1));
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+}
+.sound-captions-solid .sound-caption-line {
+  background: rgba(10, 14, 10, .88);
+  text-shadow: none;
+}
+.caption-preview {
+  position: relative;
+  margin-top: 14px;
+  padding: 18px 12px;
+  border: 1px dashed rgba(201, 176, 131, .45);
+  border-radius: 12px;
+  background: rgba(16, 23, 16, .6);
+}
+.caption-preview .sound-captions {
+  position: static;
+  transform: none;
+  zoom: 1;
+}
+/* Prévia fechada: região montada vazia p/ anunciar a legenda de
+   exemplo ao abrir — sem caixa, margem nem borda no fluxo. */
+.caption-preview:has(> .sound-captions:empty) {
+  margin: 0; padding: 0; border: 0; background: none;
+}
+.a11y-contrast .sound-caption-line {
+  background: #000;
+  color: #fff;
+  text-shadow: none;
+}
+
+/* --- Rodada 19: fonte visível declarada da lira diegética --- */
+/* Selo que nomeia quem toca enquanto o fragmento soa, acima das
+   legendas essenciais; sem ele a lira não toca (não é trilha). */
+.lyre-source {
+  position: absolute;
+  left: 50%;
+  bottom: 124px;
+  transform: translateX(-50%);
+  z-index: 18;
+  max-width: min(640px, calc(100vw - 36px));
+  pointer-events: none;
+  zoom: var(--ui-font-scale, 1);
+}
+.lyre-source .sound-caption-line { font-style: italic; }
+
+/* Cores forçadas do sistema (alto contraste do Windows): o
+   navegador troca os fundos e apaga as sombras, então seleção
+   marcada só por fundo/sombra (slot, categoria, tarefa, ronda
+   atual, conquista alcançada) e o preenchimento das barras
+   sumiam. Contorno e preenchimento em Highlight — cor do
+   sistema, preservada — sem forçar a paleta do jogo. */
+@media (forced-colors: active) {
+  .app-shell [aria-pressed="true"],
+  .app-shell [aria-current="true"],
+  .voyage-round-atual,
+  .achievements-reached {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .game-loading-fill, .work-bar span { background: Highlight; }
+  .plan-cell.selected { stroke: Highlight; }
+  .app-shell :focus-visible { outline-color: Highlight; }
 }
