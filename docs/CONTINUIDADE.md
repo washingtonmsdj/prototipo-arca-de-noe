@@ -1,6 +1,6 @@
 # CONTINUIDADE — Arca de Noé 3D para Steam
 
-Última atualização: 2026-12-16 (dono mandou concluir pendências, atualizar local + GitHub e deixar continuidade porque os tokens acabariam; agentes parados por ele).
+Última atualização: 2026-12-16 noite (dono cobrou se local e GitHub estavam atualizados; fechamento da pendência tentado de novo — ver GitHub abaixo).
 
 ## Estado provado (2026-12-16)
 
@@ -14,11 +14,11 @@
 ## Última build/deploy
 
 - Build enxugada de 2026-12-16: JS embarcado **1.375.137 B** (teto 1.850.000 B); smoke real verde — HUD ok, brilho **94,4**, desvio central **12,7**, **0 erros de console, 0 404** (`SMOKE PRODUCAO OK`, 293 s sob carga da VM). Smoke obrigatório: `scripts/qa-smoke-producao.mjs` sobre o `dist` real — HUD de exploração, 0 erros de console, brilho médio ≥ 20, desvio central ≥ 7, 0 404.
-- PC do dono atualizado em 2026-12-16: `C:\Users\ordax\arca-de-noe` (zip `C:\Users\ordax\ArcaDeNoe-jogar.zip`, sha256 `7eed2df0…88c780`, conferido no PC), servidor Node oculto na porta 5178, `http://localhost:5178/arca`, **HTTP 200 provado de dentro do PC** e página aberta no navegador dele. Cópia desta continuidade em `C:\Users\ordax\arca-de-noe\CONTINUIDADE.md` (versão do PC é a anterior aos números finais: o PC saiu do ar logo após o deploy/abertura; ao religar, recopiar do clone/GitHub).
+- PC do dono atualizado em 2026-12-16: `C:\Users\ordax\arca-de-noe` (zip `C:\Users\ordax\ArcaDeNoe-jogar.zip`, sha256 `7eed2df0…88c780`, conferido no PC), servidor Node oculto na porta 5178, `http://localhost:5178/arca`, **HTTP 200 provado de dentro do PC** e página aberta no navegador dele. Em 2026-12-16 noite o PC estava online de novo, HTTP 200 reconfirmado de dentro dele e esta continuidade foi recopiada atual para `C:\Users\ordax\arca-de-noe\CONTINUIDADE.md`.
 - GitHub: repo `washingtonmsdj/prototipo-arca-de-noe`, branch `main`. O dono autorizou commit+push nesta atualização de 2026-12-16 (antes a regra era sem commit/push). **Próxima IA: confirmar com o dono antes de novos pushes**, se ele não disser o contrário.
-  - Commit local completo na VM: **`ffe52e8`** (508 arquivos, sobre `59aba10`) — é a fonte íntegra, incluindo binários.
-  - Push git direto falhou sem credencial HTTPS na VM (`could not read Username`). Subiu pelo conector GitHub (snapshot de texto, 423 arquivos em 9 commits; head remoto `fe29fa9` em 2026-12-16).
-  - **Pendente no GitHub**: 84 binários (3 GLBs de runtime, ícones/cápsulas/screenshot PNG, `icon.ico`) e `.github/workflows/ci.yml` (403 `Resource not accessible by integration` — integração sem permissão de workflow). Para fechar: push git autenticado do commit local, ou dono conceder permissão de workflows ao app e subir binários por outra via. Até lá, clone novo do GitHub roda com GLBs antigos.
+  - Commit local completo na VM: **`ffe52e8`** (508 arquivos, sobre `59aba10`) + `4071cd3`/`7021c6d` (continuidade) + merge `4043cea` do snapshot remoto — é a fonte íntegra, incluindo binários; árvore idêntica à local provada, nenhum arquivo só-remoto existia para perder.
+  - Push git direto falhou sem credencial HTTPS na VM (`could not read Username`); SSH para github.com é resetado no caminho; `gh` sem login; conector GitHub só sobe UTF-8 (snapshot de texto, head remoto `e3f104e` em 2026-12-16) e o PC estava com `autorizacao git=false` no MCP — não contornar. Nova tentativa em 2026-12-16 noite: mesmo resultado, e `ci.yml` pelo conector de novo 403 `Resource not accessible by integration`.
+  - **Pendente no GitHub**: 84 binários (3 GLBs de runtime novos — no remoto seguem os antigos —, ícones/cápsulas/screenshot PNG, `icon.ico`) e `.github/workflows/ci.yml` novo. Para fechar, um destes: dono libera `git` no MCP do PC e o push sai de lá com a credencial dele; ou dono concede permissão de workflows ao app GitHub e fornece via autenticada para binários; ou push manual do clone VM (`git push origin main`, fast-forward, sem force). Até lá, clone novo do GitHub roda com GLBs antigos — o PC do dono e o clone VM estão completos.
 
 ## Regras permanentes
 
